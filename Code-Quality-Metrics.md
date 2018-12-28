@@ -1,5 +1,5 @@
 ## 1. Dimensional Metrics
-This kind of metrics is aimed at providing a quantitative measure of the software sizes in terms of code size and modularity.
+**Rationale:** this kind of metric is aimed at providing a quantitative measure of the software in terms of co de sizes and mo dularity. Despite a large code size can be a symptom of a lot of provided features, it might led to an higher probability to contain bugs [1].
 
 | Metrics  |  Description | Measuring Method  |
 |---|---|---|
@@ -8,17 +8,21 @@ This kind of metrics is aimed at providing a quantitative measure of the softwar
 | Number of Methods (**NOM**)   | This metric estimates the amount of methods within the app package  | The metric is computed by counting the occurrences of the “.method” directive within the `smali` files  |
 |  Instructions per Method (**IPM**) |  This metric is computed by the proportion between the total number of instructions (i.e., NBI) and the total number of methods (i.e., NOM) |  The metric is computed through the formula _IPM = NBI/NOM_ |
 
-## 2. Complexity Metrics
+[1] *Tian et. al.* - What are the characteristics of high-rated apps? a case study on free android applications
 
-This kind of metrics estimate the complexity of applications. Since program comprehension is closely related to program complexity, these indicators help us in understanding how expensive is the comprehension of a product when testing activities have to be done. A more complex program has more possible paths of execution, so it is difficult to test fully. More complex programs are also more difficult to understand and maintain.
+
+## 2. Complexity Metrics
+**Rationale**: this kind of metrics estimate the complexity of applications. Since program comprehension is closely related to program complexity, these indicators help us in understanding how expensive is the comprehension of a product when testing activities have to be done. A more complex program has more possible paths of execution, so it is difficult to test fully. More complex programs are also more difficult to understand and maintain [2].
 
 | Metrics  |  Description | Measuring Method  |
 |---|---|---|
 | Cyclomatic Complexity (**CC**)  | This is a complexity metric introduced by Thomas McCabe. This metric measures the number of linearly independent paths contained in the control flow of the program  | We computed this metric by counting the occurrences of conditional instructions contained in the `smali` files and incremented the resulting number of a unit. For calculating the average cyclomatic complexity of app’s classes we used the formula _CC = (#ifinstructions + 1)/ NOC_|
 | Weighted Methods per Class (**WMC**)  | This is a complexity metric introduced by Chidamber and Kemerer. The WMC metric is the sum of the complexities of all class methods  |  For each app we computed the average of this metric, through the formula: _WMC = (NOM/NOC) * #paths_ |
 
+[2] *Taba et.al.* - An Exploratory Study on the Relation between User Interface Complexity and the Perceived Quality.
+
 ## 3. Object-Oriented Metrics
-Since the mobile apps are implemented with object-oriented programming languages (i.e., Java, C++, C#, etc.), it is possible to assess the quality of applications’ code by using the metrics suite by Chidamber and Kemerer: a set of metrics which measure the code’s complexity, cohesion and coupling. The “CK” metrics suite is a widely accepted standard for measuring object-oriented software systems.
+Since the mobile apps are implemented with object-oriented programming languages (i.e., Java, C++, C#, etc.), it is possible to assess the quality of applications’ code by using the metrics suite by Chidamber and Kemerer: a set of metrics which measure the code’s complexity, cohesion and coupling [3]. The “CK” metrics suite is a widely accepted standard for measuring object-oriented software systems.
 
 | Metrics  |  Description | Measuring Method  |
 |---|---|---|
@@ -29,8 +33,10 @@ Since the mobile apps are implemented with object-oriented programming languages
 | Percent Public Instance Variables (**PPIV**)   | This metric indicates the ratio of variables introduced by a `public` modifier  | We computed the average of this type of variables among all the classes of the app   |
 | Access to Public Data (**APD**)  |  This metric counts the number of accesses to `public` or `protected` attributes of each class | We computed the average of this value among all app’s classes  |
 
+[3] *Chidamber and Kemerer* - A metrics suite for object oriented design
+
 ## 4. Android-oriented Metrics
-This kind of metrics are aimed at assessing aspects influencing the user-experience, such as the management of resources or the handling of possible error conditions. Some important factors which may influence the user-experience in Android applications are related to (i) the incorrect use of specific methods that may cause crashes, (ii) the resources consumption, and (iii) the poor responsiveness.
+Previous research [4] showed that (i) app interfaces design, (ii) performances, (iii) battery power consumption issues, are factors impacting users' quality of experience. Thus, the Android-Oriented Metrics are aimed at evaluating aspects in the applications' code directly affecting these elements. In particular, they focus on the (i) management of resources (*i.e.,* battery, storage and network), as well as the (ii) handling of possible error conditions, which could cause application not responding (ANR) messages
 
 | Metrics  |  Description | Measuring Method  |
 |---|---|---|
@@ -44,3 +50,5 @@ This kind of metrics are aimed at assessing aspects influencing the user-experie
 | File I/O (**I/O**)  | I/O operations could cause ANR messages, since even simple disk operations could exhibit significant and unexpected latencies  | We count the occurrences among `smali` byte-code instructions of the invocation: `new instance(.*?)Ljava/io/File`  |
 | SQLite (**SQL**)   | The database accesses can generate substantial amount of expensive write operations to the flash storage, with obvious latency implications   | To evaluate this metric we count the occurrences among byte- code instructions of the invocation: `Landroid/database/sqlite/ SQLiteDatabase;->(.*?)`  |
 | Bitmaps (**BMAP**)  |  Processing of large bitmaps could be computationally expensive and produce ANR messages | For this metric assessment we count the occurrences of the method invocation `BitmapFactory.decode`  |
+
+[4] *Ickin et.al.* - Factors influencing quality of experience of commonly used mobile applications
