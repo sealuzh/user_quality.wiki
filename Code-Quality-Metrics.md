@@ -36,7 +36,7 @@ Since the mobile apps are implemented with object-oriented programming languages
 [3] *Chidamber and Kemerer* - A metrics suite for object oriented design
 
 ## 4. Android-oriented Metrics
-Previous research [4] showed that (i) app interfaces design, (ii) performances, (iii) battery power consumption issues, are factors impacting users' quality of experience. Thus, the Android-Oriented Metrics are aimed at evaluating aspects in the applications' code directly affecting these elements. In particular, they focus on the (i) management of resources (*i.e.,* battery, storage and network), as well as the (ii) handling of possible error conditions, which could cause application not responding (ANR) messages
+**Rationale**: previous research [4] showed that (i) app interfaces design, (ii) performances, (iii) battery power consumption issues, are factors impacting users' quality of experience. Thus, the Android-Oriented Metrics are aimed at evaluating aspects in the applications' code directly affecting these elements. In particular, they focus on the (i) management of resources (*i.e.,* battery, storage and network), as well as the (ii) handling of possible error conditions, which could cause application not responding (ANR) messages
 
 | Metrics  |  Description | Measuring Method  |
 |---|---|---|
